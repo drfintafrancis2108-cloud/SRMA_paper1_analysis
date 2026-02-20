@@ -1,0 +1,332 @@
+---
+title: "RWI_SR and MA_paper 1 analysis"
+author: "Finta"
+format: html
+editor: visual
+---
+
+```{r chunk1 }
+library(readxl)
+who_paper1 <- read_excel("~/Desktop/datasheet_paper1_SRMA_WHO_RWI.xlsx", sheet = "extraction")
+who_paper1
+```
+
+```{r chunk2 cleaning dataset }
+library(janitor)
+library(dplyr)
+library(stringr)
+
+# Clean column names
+df <- who_paper1 %>% janitor::clean_names()
+
+# Drop columns that are all NA
+df <- who_paper1[-c(3), ]
+df
+
+## renaimng the columns
+df <- df %>%
+  rename(
+    title = `Citation Details`,
+    first_author = ...3,
+    year_of_publication = ...4,
+    study_period = ...6,
+    study_design = ...7,
+    study_location = ...8,
+    journal_rank = ...10,
+    sample_size = ...13,
+    exposure_mean = ...17,
+    sd = ...18,
+    exposure_median = ...19,
+    IOR = ...20, 
+    outcome_mortality = ...24,
+    outcome_count = ...26,
+  
+  )
+
+head(df)
+
+df2 <- df%>%
+       rename(
+        conf_adj_sex_age = `Confounders adjusted for`,
+        conf_adj_SES = ...28,
+        conf_adj_smoke = ...29,
+        conf_adj_lifestyle = ...30,
+        conf_adj_are_SES = ...31,
+        conf_adj_smoke_indirect = ...32,
+        add_conf = ...33, 
+        method_conf_adj = ...35,
+        stat_method = ...36,
+        info_sex_pop = ...37,
+        effect_est1 = ...38,
+        effect_est1_LW_CI = ...39,
+        effect_est1_UP_CI = ...40)
+
+df2 <- df2[-c(1,2), -c(21,22,23) ]
+head(df2)
+```
+
+```{r}
+library(dplyr)
+
+df2 <- df2 %>%
+  mutate(
+    effect_est1_UP_CI = as.numeric(effect_est1_UP_CI),
+    effect_est1_LW_CI = as.numeric(effect_est1_LW_CI)
+  )
+
+df2 <- df2 %>%
+  mutate(
+    se1 = (effect_est1_UP_CI - effect_est1_LW_CI) / (2 * 1.96)
+  )
+
+head(df2)
+```
+
+```{r variations in the study}
+
+library(metafor)
+df2 <- df2%>%
+  mutate(
+  effect_est1 <- as.numeric(effect_est1)
+  )
+
+df2 <- df2 %>%
+  mutate(
+    effect_est1 = suppressWarnings(as.numeric(effect_est1)),
+    se1 = suppressWarnings(as.numeric(se1)))
+
+res_age_sex <- rma(yi = effect_est1, sei = se1, data = df2, method = "REML")
+
+
+summary(res_age_sex)
+
+## subgroup analyses for effect est1 
+res1_PM10 <- rma(
+  yi  = effect_est1,
+  sei = se1,
+  data = subset(df2, `Details on Exposure` == "PM10"),
+  method = "REML"
+)
+
+res1_PM2.5 <- rma(
+  yi  = effect_est1,
+  sei = se1,
+  data = subset(df2, `Details on Exposure` == "PM2.5"),
+  method = "REML"
+)
+
+summary(res1_PM10)
+summary(res1_PM2.5)
+
+```
+
+| Model                        | τ²     | I²     | R²  |
+|------------------------------|--------|--------|-----|
+| Full dataset (age-sex)       | 0.0214 | 99.40% | \-  |
+| Full dataset (most adjusted) | 0.0135 | 99.44% | \-  |
+| Full dataset (author fav)    | 0.0120 | 99.44% | \-  |
+| Two-pollutant subset         | 0.0119 | 25.39% | \-  |
+
+| Model 2    | τ²     | I²     | R²  |
+|------------|--------|--------|-----|
+| PM10 only  | 0.0325 | 99.61% | \-  |
+| PM2.5 only | 0.0192 | 99.30% | \-  |
+
+info from ind_est1
+
+..............PM10 vs PM2.5..........................
+
+PM10 studies have a slightly higher mean effect (1.18 vs 1.13).
+
+PM10 shows slightly higher SD (0.257 vs 0.216), meaning more spread in individual study results.
+
+This matches τ² findings from the meta-analysis: PM10 τ² \> PM2.5 τ².
+
+..............Magnitude of variation...............
+
+Even with large numbers of studies, individual estimates vary a lot (min-max ranges show extreme differences).
+
+This confirms that heterogeneity in the meta-analyses is driven by real differences between studies, not just sampling error.
+
+................Small study categories............
+
+Categories with n ≤ 8 (PM7, SPM, misc) are not reliable for pooled estimates.
+
+```{r subgroup analyses2}
+res_meta <- rma(yi = effect_est1, sei = se1,
+                mods = ~ factor(`Details on Exposure`) + factor(study_location),
+                data = df2, method = "REML")
+summary(res_meta)
+
+```
+
+| Model                        | τ²     | I²     | R²     |
+|------------------------------|--------|--------|--------|
+| res_effect_est1              | 0.0214 | 99.4%  | \-     |
+| PM10 only                    | 0.0325 | 99.6%  | \-     |
+| PM2.5 only                   | 0.0192 | 99.3%  | \-     |
+| Exposure + country           | 0.0089 | 98.37% | 58.5%  |
+| Outcome_mortality            | 0.0138 | 98.29% | 35.5%  |
+| Exposure + outcome + country | 0.0060 | 95.15% | 71.84% |
+
+Adding all three moderators clearly explains more heterogeneity than single moderators or partial combinations.
+
+Residual heterogeneity is smaller, but still present → meta-regression cannot explain everything.
+
+```         
+```
+
+| Effect Estimate | Model                         | k   | τ²     | I²     | R²     |
+|-----------------|-------------------------------|-----|--------|--------|--------|
+| effect_est2     | Full dataset (most adjusted). | 369 | 0.0135 | 99.44% | \-     |
+| effect_est2     | PM10 only                     | 94  | 0.0190 | 99.59% | \-     |
+| effect_est2     | PM2.5 only                    | 263 | 0.0115 | 99.22% | \-     |
+| effect_est2     | Exposure + country            | 369 | 0.0090 | 98.69% | 33.78% |
+| effect_est2     | Exposure + outcome_mortality  | 369 | 0.0095 | 98.93% | 30.02% |
+| effect_est2     | Exposure + outcome + country  | 369 | 0.0057 | 97.81% | 57.87% |
+
+| Effect Estimate | Model                        | k   | τ²     | I²     | R²     |
+|-----------------|------------------------------|-----|--------|--------|--------|
+| effect_est3.    | Full dataset (author fav)    | 257 | 0.0120 | 99.44% | \-     |
+| effect_est3     | PM10 only                    | 72  | 0.0192 | 99.56% | \-     |
+| effect_est3     | PM2.5 only                   | 170 | 0.0058 | 98.90% | \-     |
+| effect_est3     | Exposure + country           | 257 | 0.0023 | 95.97% | 80.50% |
+| effect_est3     | Exposure + outcome_mortality | 257 | 0.0091 | 99.07% | 24.43% |
+| effect_est3     | Exposure + outcome + country | 257 | 0.0019 | 94.39% | 83.82% |
+
+| Effect Estimate | Model                        | k   | τ²     | I²     | R²   |
+|-----------------|------------------------------|-----|--------|--------|------|
+| effect_est4.    | Two-pollutant subset         | .   | 0.0119 | 25.39% | \-   |
+| effect_est4     | PM2.5 only                   | 6   | 0.0119 | 25.39% | \-   |
+| effect_est4     | Exposure + country           | 6   | 0      | 0.00%  | 100% |
+| effect_est4     | Exposure + outcome_mortality | 6   | 0      | 0.00%  | 100% |
+
+These results are not directly comparable as the no of studies are reliably small
+
+```{r within study variations continue}
+
+library(dplyr)
+df_within <- df2 %>%
+  mutate(
+    yi = log(effect_est1),
+    sei = (log(effect_est1_UP_CI) - log(effect_est1_LW_CI)) / (2 * 1.96),
+    vi = sei^2
+  )
+
+mean_vi <- mean(df_within$vi, na.rm = TRUE)
+tau2_between <- res_age_sex$sigma2[1]
+tau2_within <- res_age_sex$sigma2[2]
+
+P_between <- tau2_between / (tau2_between + tau2_within + mean_vi)
+P_within  <- tau2_within  / (tau2_between + tau2_within + mean_vi)
+ICC_study <- tau2_between / (tau2_between + tau2_within)
+
+cat("Proportion between:", P_between, 
+    "\nProportion within:", P_within, 
+    "\nICC:", ICC_study)
+
+library(ggplot2)
+df_within %>%
+  ggplot(aes(x = as.factor(ID), y = sei^2, fill = outcome_mortality)) +
+  geom_boxplot(color = "black") +
+  labs(
+    title = "Within-study variation in effect estimates",
+    x = "Study ID",
+    y = "Effect estimate ",
+    fill = "Outcome"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90))
+```
+
+41.2% of total variation in effect estimates is due to differences between studies.
+
+20.0% of total variation is due to differences between outcomes within the same study.
+
+67.3% of the heterogeneity (excluding sampling error) is due to between-study differences.
+
+```{r within study variations continue2}
+df_within %>%
+  group_by(ID) %>%
+  summarise(
+    n_outcomes = n(),
+    var_within = var(yi, na.rm = TRUE),
+    mean_effect = mean(exp(yi))
+  ) %>%
+  arrange(desc(var_within))
+
+
+df_within %>%
+  group_by(ID) %>%
+  summarise(
+    n_outcomes = n(),
+    var_within = var(yi, na.rm = TRUE),
+    mean_effect = mean(exp(yi))
+  ) %>%
+   arrange(var_within)
+
+```
+
+```{r no of paper and outcomes}
+## Here we see the outcome-exposure pair for each paper , which paper has the maximun no of exposure-outcome pairs.
+
+# Count the number of exposure-outcome pairs per paper
+paper_counts <- df_within %>%
+  group_by(ID, journal_rank) %>%  
+  summarise(num_pairs = n(), .groups = "drop") 
+
+# Find the paper with the maximum number of pairs
+top_paper <- paper_counts %>%
+  arrange(desc(num_pairs)) 
+
+head(top_paper)
+
+library(dplyr)
+library(ggplot2)
+
+# Aggregate by journal rank category
+category_summary <- top_paper %>%
+  group_by(journal_rank) %>%
+  summarise(
+    num_papers = n(),              
+    total_pairs = sum(num_pairs), 
+    .groups = "drop"
+  )
+
+print(category_summary)
+
+
+category_counts <- top_paper %>%
+  group_by(journal_rank) %>%
+  summarise(count = n(), .groups = "drop")
+
+print(category_counts)
+# Bar plot
+ggplot(category_counts, aes(x = journal_rank, y = count, fill = journal_rank)) +
+  geom_bar(stat = "identity") +
+  labs(title = "Number of Papers by Journal Rank Category",
+       x = "Journal Rank Category",
+       y = "Number of Papers") +
+  theme_minimal() +
+  scale_fill_manual(values = c("Top5" = "#1f77b4", "Top50" = "#ff7f0e", "Neither" = "#2ca02c"))
+
+library(dplyr)
+
+# Filter for Top5 papers 
+top5_papers <- top_paper %>%
+  filter(journal_rank == "Top 5") %>%
+  select(ID, journal_rank, num_pairs)
+
+top5_papers
+
+library(dplyr)
+
+# Filter for Top5 papers and select relevant columns
+top50_papers <- top_paper %>%
+  filter(journal_rank == "Top 50 ( if not in top 5)") %>%
+  select(ID, journal_rank, num_pairs)
+
+top50_papers
+
+
+```

@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Finta">
+
+<title>RWI_SR and MA_paper 1 analysis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Paper1 _analysis_SRMA_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Paper1 _analysis_SRMA_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Paper1 _analysis_SRMA_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Paper1 _analysis_SRMA_files/libs/quarto-html/popper.min.js"></script>
+<script src="Paper1 _analysis_SRMA_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Paper1 _analysis_SRMA_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Paper1 _analysis_SRMA_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Paper1 _analysis_SRMA_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Paper1 _analysis_SRMA_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Paper1 _analysis_SRMA_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Paper1 _analysis_SRMA_files/libs/bootstrap/bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">RWI_SR and MA_paper 1 analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Finta </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>who_paper1 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"~/Desktop/datasheet_paper1_SRMA_WHO_RWI.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"extraction"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>New names:
+• `` -&gt; `...3`
+• `` -&gt; `...4`
+• `` -&gt; `...6`
+• `` -&gt; `...7`
+• `` -&gt; `...8`
+• `` -&gt; `...10`
+• `` -&gt; `...13`
+• `` -&gt; `...15`
+• `` -&gt; `...16`
+• `` -&gt; `...17`
+• `` -&gt; `...18`
+• `` -&gt; `...19`
+• `` -&gt; `...20`
+• `` -&gt; `...21`
+• `` -&gt; `...22`
+• `` -&gt; `...24`
+• `` -&gt; `...25`
+• `` -&gt; `...26`
+• `` -&gt; `...28`
+• `` -&gt; `...29`
+• `` -&gt; `...30`
+• `` -&gt; `...31`
+• `` -&gt; `...32`
+• `` -&gt; `...33`
+• `` -&gt; `...34`
+• `` -&gt; `...35`
+• `` -&gt; `...36`
+• `` -&gt; `...37`
+• `` -&gt; `...38`
+• `` -&gt; `...39`
+• `` -&gt; `...40`
+• `` -&gt; `...41`
+• `` -&gt; `...42`
+• `` -&gt; `...43`</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>who_paper1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 481 × 43
+   ID    `Citation Details`        ...3  ...4  `Study Details` ...6  ...7  ...8 
+   &lt;chr&gt; &lt;chr&gt;                     &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;           &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;
+ 1 &lt;NA&gt;  &lt;NA&gt;                      &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;            &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
+ 2 &lt;NA&gt;  &lt;NA&gt;                      &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;            &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
+ 3 &lt;NA&gt;  Title                     Firs… Year… Study Name      Stud… Stud… Stud…
+ 4 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 5 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 6 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 7 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 8 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 9 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+10 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+# ℹ 471 more rows
+# ℹ 35 more variables: `Journal details` &lt;chr&gt;, ...10 &lt;chr&gt;,
+#   `Google citations` &lt;chr&gt;, `Study Population Details` &lt;chr&gt;, ...13 &lt;chr&gt;,
+#   `Details on Exposure` &lt;chr&gt;, ...15 &lt;chr&gt;, ...16 &lt;chr&gt;, ...17 &lt;chr&gt;,
+#   ...18 &lt;chr&gt;, ...19 &lt;chr&gt;, ...20 &lt;chr&gt;, ...21 &lt;chr&gt;, ...22 &lt;chr&gt;,
+#   `Details on Outcome Assessment` &lt;chr&gt;, ...24 &lt;chr&gt;, ...25 &lt;chr&gt;,
+#   ...26 &lt;chr&gt;, `Confounders adjusted for` &lt;chr&gt;, ...28 &lt;chr&gt;, ...29 &lt;chr&gt;, …</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'janitor'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    chisq.test, fisher.test</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stringr)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean column names</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> who_paper1 <span class="sc">%&gt;%</span> janitor<span class="sc">::</span><span class="fu">clean_names</span>()</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop columns that are all NA</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> who_paper1[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">3</span>), ]</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 480 × 43
+   ID    `Citation Details`        ...3  ...4  `Study Details` ...6  ...7  ...8 
+   &lt;chr&gt; &lt;chr&gt;                     &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;           &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;
+ 1 &lt;NA&gt;  &lt;NA&gt;                      &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;            &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
+ 2 &lt;NA&gt;  &lt;NA&gt;                      &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;            &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
+ 3 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 4 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 5 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 6 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 7 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 8 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+ 9 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+10 1     Long-Term Inhalable Part… Abbey 1999  AHSMOG          1977… coho… Cali…
+# ℹ 470 more rows
+# ℹ 35 more variables: `Journal details` &lt;chr&gt;, ...10 &lt;chr&gt;,
+#   `Google citations` &lt;chr&gt;, `Study Population Details` &lt;chr&gt;, ...13 &lt;chr&gt;,
+#   `Details on Exposure` &lt;chr&gt;, ...15 &lt;chr&gt;, ...16 &lt;chr&gt;, ...17 &lt;chr&gt;,
+#   ...18 &lt;chr&gt;, ...19 &lt;chr&gt;, ...20 &lt;chr&gt;, ...21 &lt;chr&gt;, ...22 &lt;chr&gt;,
+#   `Details on Outcome Assessment` &lt;chr&gt;, ...24 &lt;chr&gt;, ...25 &lt;chr&gt;,
+#   ...26 &lt;chr&gt;, `Confounders adjusted for` &lt;chr&gt;, ...28 &lt;chr&gt;, ...29 &lt;chr&gt;, …</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="do">## renaimng the columns</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">`</span><span class="at">Citation Details</span><span class="st">`</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">first_author =</span> ...<span class="dv">3</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">year_of_publication =</span> ...<span class="dv">4</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">study_period =</span> ...<span class="dv">6</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">study_design =</span> ...<span class="dv">7</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">study_location =</span> ...<span class="dv">8</span>,</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">journal_rank =</span> ...<span class="dv">10</span>,</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">sample_size =</span> ...<span class="dv">13</span>,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">exposure_mean =</span> ...<span class="dv">17</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> ...<span class="dv">18</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">exposure_median =</span> ...<span class="dv">19</span>,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">IOR =</span> ...<span class="dv">20</span>, </span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">outcome_mortality =</span> ...<span class="dv">24</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">outcome_count =</span> ...<span class="dv">26</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 43
+  ID    title      first_author year_of_publication `Study Details` study_period
+  &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;               &lt;chr&gt;           &lt;chr&gt;       
+1 &lt;NA&gt;  &lt;NA&gt;       &lt;NA&gt;         &lt;NA&gt;                &lt;NA&gt;            &lt;NA&gt;        
+2 &lt;NA&gt;  &lt;NA&gt;       &lt;NA&gt;         &lt;NA&gt;                &lt;NA&gt;            &lt;NA&gt;        
+3 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+4 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+5 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+6 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+# ℹ 37 more variables: study_design &lt;chr&gt;, study_location &lt;chr&gt;,
+#   `Journal details` &lt;chr&gt;, journal_rank &lt;chr&gt;, `Google citations` &lt;chr&gt;,
+#   `Study Population Details` &lt;chr&gt;, sample_size &lt;chr&gt;,
+#   `Details on Exposure` &lt;chr&gt;, ...15 &lt;chr&gt;, ...16 &lt;chr&gt;, exposure_mean &lt;chr&gt;,
+#   sd &lt;chr&gt;, exposure_median &lt;chr&gt;, IOR &lt;chr&gt;, ...21 &lt;chr&gt;, ...22 &lt;chr&gt;,
+#   `Details on Outcome Assessment` &lt;chr&gt;, outcome_mortality &lt;chr&gt;,
+#   ...25 &lt;chr&gt;, outcome_count &lt;chr&gt;, `Confounders adjusted for` &lt;chr&gt;, …</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df<span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">rename</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">conf_adj_sex_age =</span> <span class="st">`</span><span class="at">Confounders adjusted for</span><span class="st">`</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">conf_adj_SES =</span> ...<span class="dv">28</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">conf_adj_smoke =</span> ...<span class="dv">29</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">conf_adj_lifestyle =</span> ...<span class="dv">30</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">conf_adj_are_SES =</span> ...<span class="dv">31</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">conf_adj_smoke_indirect =</span> ...<span class="dv">32</span>,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">add_conf =</span> ...<span class="dv">33</span>, </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">method_conf_adj =</span> ...<span class="dv">35</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">stat_method =</span> ...<span class="dv">36</span>,</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">info_sex_pop =</span> ...<span class="dv">37</span>,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">effect_est1 =</span> ...<span class="dv">38</span>,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">effect_est1_LW_CI =</span> ...<span class="dv">39</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">effect_est1_UP_CI =</span> ...<span class="dv">40</span>)</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df2[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>), <span class="sc">-</span><span class="fu">c</span>(<span class="dv">21</span>,<span class="dv">22</span>,<span class="dv">23</span>) ]</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 40
+  ID    title      first_author year_of_publication `Study Details` study_period
+  &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;               &lt;chr&gt;           &lt;chr&gt;       
+1 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+2 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+3 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+4 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+5 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+6 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+# ℹ 34 more variables: study_design &lt;chr&gt;, study_location &lt;chr&gt;,
+#   `Journal details` &lt;chr&gt;, journal_rank &lt;chr&gt;, `Google citations` &lt;chr&gt;,
+#   `Study Population Details` &lt;chr&gt;, sample_size &lt;chr&gt;,
+#   `Details on Exposure` &lt;chr&gt;, ...15 &lt;chr&gt;, ...16 &lt;chr&gt;, exposure_mean &lt;chr&gt;,
+#   sd &lt;chr&gt;, exposure_median &lt;chr&gt;, IOR &lt;chr&gt;, outcome_mortality &lt;chr&gt;,
+#   ...25 &lt;chr&gt;, outcome_count &lt;chr&gt;, conf_adj_sex_age &lt;chr&gt;,
+#   conf_adj_SES &lt;chr&gt;, conf_adj_smoke &lt;chr&gt;, conf_adj_lifestyle &lt;chr&gt;, …</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df2 <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">effect_est1_UP_CI =</span> <span class="fu">as.numeric</span>(effect_est1_UP_CI),</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">effect_est1_LW_CI =</span> <span class="fu">as.numeric</span>(effect_est1_LW_CI)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `effect_est1_LW_CI = as.numeric(effect_est1_LW_CI)`.
+Caused by warning:
+! NAs introduced by coercion</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df2 <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">se1 =</span> (effect_est1_UP_CI <span class="sc">-</span> effect_est1_LW_CI) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fl">1.96</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 41
+  ID    title      first_author year_of_publication `Study Details` study_period
+  &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;               &lt;chr&gt;           &lt;chr&gt;       
+1 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+2 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+3 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+4 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+5 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+6 1     Long-Term… Abbey        1999                AHSMOG          1977-1992   
+# ℹ 35 more variables: study_design &lt;chr&gt;, study_location &lt;chr&gt;,
+#   `Journal details` &lt;chr&gt;, journal_rank &lt;chr&gt;, `Google citations` &lt;chr&gt;,
+#   `Study Population Details` &lt;chr&gt;, sample_size &lt;chr&gt;,
+#   `Details on Exposure` &lt;chr&gt;, ...15 &lt;chr&gt;, ...16 &lt;chr&gt;, exposure_mean &lt;chr&gt;,
+#   sd &lt;chr&gt;, exposure_median &lt;chr&gt;, IOR &lt;chr&gt;, outcome_mortality &lt;chr&gt;,
+#   ...25 &lt;chr&gt;, outcome_count &lt;chr&gt;, conf_adj_sex_age &lt;chr&gt;,
+#   conf_adj_SES &lt;chr&gt;, conf_adj_smoke &lt;chr&gt;, conf_adj_lifestyle &lt;chr&gt;, …</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(metafor)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: Matrix</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: metadat</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: numDeriv</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Loading the 'metafor' package (version 4.8-0). For an
+introduction to the package please type: help(metafor)</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df2<span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  effect_est1 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(effect_est1)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `mutate()`.
+ℹ In argument: `effect_est1 &lt;- as.numeric(effect_est1)`.
+Caused by warning:
+! NAs introduced by coercion</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df2 <span class="sc">%&gt;%</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">effect_est1 =</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(effect_est1)),</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">se1 =</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(se1)))</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>res_age_sex <span class="ot">&lt;-</span> <span class="fu">rma</span>(<span class="at">yi =</span> effect_est1, <span class="at">sei =</span> se1, <span class="at">data =</span> df2, <span class="at">method =</span> <span class="st">"REML"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 109 studies with NAs omitted from model fitting.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res_age_sex)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Random-Effects Model (k = 369; tau^2 estimator: REML)
+
+   logLik   deviance        AIC        BIC       AICc   
+ 180.3084  -360.6169  -356.6169  -348.8007  -356.5840   
+
+tau^2 (estimated amount of total heterogeneity): 0.0135 (SE = 0.0013)
+tau (square root of estimated tau^2 value):      0.1163
+I^2 (total heterogeneity / total variability):   99.44%
+H^2 (total variability / sampling variability):  177.46
+
+Test for Heterogeneity:
+Q(df = 368) = 20202.0613, p-val &lt; .0001
+
+Model Results:
+
+estimate      se      zval    pval   ci.lb   ci.ub      
+  1.0986  0.0071  155.5982  &lt;.0001  1.0848  1.1125  *** 
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="do">## subgroup analyses for effect est1 </span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>res1_PM10 <span class="ot">&lt;-</span> <span class="fu">rma</span>(</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">yi  =</span> effect_est1,</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sei =</span> se1,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="fu">subset</span>(df2, <span class="st">`</span><span class="at">Details on Exposure</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"PM10"</span>),</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"REML"</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 27 studies with NAs omitted from model fitting.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>res1_PM2<span class="fl">.5</span> <span class="ot">&lt;-</span> <span class="fu">rma</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">yi  =</span> effect_est1,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sei =</span> se1,</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="fu">subset</span>(df2, <span class="st">`</span><span class="at">Details on Exposure</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"PM2.5"</span>),</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"REML"</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 72 studies with NAs omitted from model fitting.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res1_PM10)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Random-Effects Model (k = 94; tau^2 estimator: REML)
+
+  logLik  deviance       AIC       BIC      AICc   
+ 30.2498  -60.4997  -56.4997  -51.4345  -56.3664   
+
+tau^2 (estimated amount of total heterogeneity): 0.0190 (SE = 0.0034)
+tau (square root of estimated tau^2 value):      0.1377
+I^2 (total heterogeneity / total variability):   99.59%
+H^2 (total variability / sampling variability):  241.13
+
+Test for Heterogeneity:
+Q(df = 93) = 5639.0846, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  1.1034  0.0163  67.8027  &lt;.0001  1.0715  1.1353  *** 
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res1_PM2<span class="fl">.5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Random-Effects Model (k = 263; tau^2 estimator: REML)
+
+   logLik   deviance        AIC        BIC       AICc   
+ 148.6169  -297.2339  -293.2339  -286.0972  -293.1875   
+
+tau^2 (estimated amount of total heterogeneity): 0.0115 (SE = 0.0013)
+tau (square root of estimated tau^2 value):      0.1072
+I^2 (total heterogeneity / total variability):   99.22%
+H^2 (total variability / sampling variability):  128.66
+
+Test for Heterogeneity:
+Q(df = 262) = 14273.1815, p-val &lt; .0001
+
+Model Results:
+
+estimate      se      zval    pval   ci.lb   ci.ub      
+  1.1029  0.0078  141.7538  &lt;.0001  1.0876  1.1181  *** 
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>τ²</th>
+<th>I²</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Full dataset (age-sex)</td>
+<td>0.0214</td>
+<td>99.40%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Full dataset (most adjusted)</td>
+<td>0.0135</td>
+<td>99.44%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>Full dataset (author fav)</td>
+<td>0.0120</td>
+<td>99.44%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Two-pollutant subset</td>
+<td>0.0119</td>
+<td>25.39%</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model 2</th>
+<th>τ²</th>
+<th>I²</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM10 only</td>
+<td>0.0325</td>
+<td>99.61%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>PM2.5 only</td>
+<td>0.0192</td>
+<td>99.30%</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>info from ind_est1</p>
+<p>…………..PM10 vs PM2.5……………………..</p>
+<p>PM10 studies have a slightly higher mean effect (1.18 vs 1.13).</p>
+<p>PM10 shows slightly higher SD (0.257 vs 0.216), meaning more spread in individual study results.</p>
+<p>This matches τ² findings from the meta-analysis: PM10 τ² &gt; PM2.5 τ².</p>
+<p>…………..Magnitude of variation……………</p>
+<p>Even with large numbers of studies, individual estimates vary a lot (min-max ranges show extreme differences).</p>
+<p>This confirms that heterogeneity in the meta-analyses is driven by real differences between studies, not just sampling error.</p>
+<p>…………….Small study categories…………</p>
+<p>Categories with n ≤ 8 (PM7, SPM, misc) are not reliable for pooled estimates.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>res_meta <span class="ot">&lt;-</span> <span class="fu">rma</span>(<span class="at">yi =</span> effect_est1, <span class="at">sei =</span> se1,</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">mods =</span> <span class="sc">~</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Details on Exposure</span><span class="st">`</span>) <span class="sc">+</span> <span class="fu">factor</span>(study_location),</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> df2, <span class="at">method =</span> <span class="st">"REML"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: 109 studies with NAs omitted from model fitting.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Redundant predictors dropped from the model.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res_meta)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Mixed-Effects Model (k = 369; tau^2 estimator: REML)
+
+   logLik   deviance        AIC        BIC       AICc   
+ 200.0092  -400.0184  -282.0184   -61.3706  -253.8112   
+
+tau^2 (estimated amount of residual heterogeneity):     0.0090 (SE = 0.0010)
+tau (square root of estimated tau^2 value):             0.0947
+I^2 (residual heterogeneity / unaccounted variability): 98.69%
+H^2 (unaccounted variability / sampling variability):   76.13
+R^2 (amount of heterogeneity accounted for):            33.78%
+
+Test for Residual Heterogeneity:
+QE(df = 311) = 5976.5824, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:58):
+QM(df = 57) = 194.0683, p-val &lt; .0001
+
+Model Results:
+
+                                                                      estimate 
+intrcpt                                                                 0.9458 
+factor(`Details on Exposure`)pm10                                      -0.1988 
+factor(`Details on Exposure`)PM10                                      -0.0127 
+factor(`Details on Exposure`)PM2.5                                      0.0432 
+factor(`Details on Exposure`)PM7                                       -0.0261 
+factor(study_location)11 counties in California                         0.0192 
+factor(study_location)110 counties  in USA                              0.1000 
+factor(study_location)116 MSAs                                          0.1537 
+factor(study_location)21 US cities                                      0.1769 
+factor(study_location)267 ZCAs in Los Angeles                           0.2250 
+factor(study_location)28 counties in New York                           0.0228 
+factor(study_location)29 districts within the Greater Taipei, Taiwan   -0.1105 
+factor(study_location)3 metropolitant areas in California               0.0718 
+factor(study_location)3 prefectures in Japan                            0.1420 
+factor(study_location)34 US cities                                      0.1769 
+factor(study_location)4 cities in Northern China                        0.2940 
+factor(study_location)45 districts in China                             0.1044 
+factor(study_location)46 cities in the continental U.S. and Hawaii      0.2543 
+factor(study_location)58 MSAs                                           0.1159 
+factor(study_location)7 Southeastern states, USA                        0.0380 
+factor(study_location)8 Southeastern states                             0.1410 
+factor(study_location)9 public health center areas, Japan              -0.0683 
+factor(study_location)California                                        0.1426 
+factor(study_location)California, USA                                   0.0983 
+factor(study_location)Canada                                            0.1405 
+factor(study_location)central U.S.                                      0.1430 
+factor(study_location)continental USA                                   0.2062 
+factor(study_location)eastern U.S.                                      0.0790 
+factor(study_location)England                                           0.2348 
+factor(study_location)England and Wales                                 0.2630 
+factor(study_location)Europe                                            0.0470 
+factor(study_location)France                                            0.1226 
+factor(study_location)HongKong                                          0.0447 
+factor(study_location)Iowa and North Carolina, USA                      0.0026 
+factor(study_location)Israel                                            0.3879 
+factor(study_location)London                                            0.0813 
+factor(study_location)Los Angeles, USA                                  0.1385 
+factor(study_location)New England, USA                                  0.0945 
+factor(study_location)North Rhine-Westphalia, Germany                   0.2688 
+factor(study_location)Ohio, USA                                         0.0810 
+factor(study_location)Ontario, Canada                                   0.3443 
+factor(study_location)Rome, Italy                                       0.0825 
+factor(study_location)Seoul, Korea                                      0.3427 
+factor(study_location)Shenyang, China                                   0.5901 
+factor(study_location)six cities in U.S.                                0.2178 
+factor(study_location)six US states and Atlanta and Detroit             0.0707 
+factor(study_location)South Korea                                       0.1154 
+factor(study_location)Stockholm, Sweden                                 0.2269 
+factor(study_location)Swizerland                                        0.0719 
+factor(study_location)the Netherlands                                   0.0849 
+factor(study_location)U.S.                                              0.0799 
+factor(study_location)U.S. 50 counties                                  0.0360 
+factor(study_location)U.S. 50 MSAs                                      0.2040 
+factor(study_location)U.S. 85 counties                                  0.0340 
+factor(study_location)U.S. 86 metropolitan areas                        0.1256 
+factor(study_location)US                                                0.1008 
+factor(study_location)USA, esp. Ioawa and North Carolina                0.1432 
+factor(study_location)Vancouver, Canada                                 0.0257 
+                                                                          se 
+intrcpt                                                               0.1257 
+factor(`Details on Exposure`)pm10                                     0.1425 
+factor(`Details on Exposure`)PM10                                     0.0844 
+factor(`Details on Exposure`)PM2.5                                    0.0821 
+factor(`Details on Exposure`)PM7                                      0.1380 
+factor(study_location)11 counties in California                       0.1043 
+factor(study_location)110 counties  in USA                            0.1346 
+factor(study_location)116 MSAs                                        0.1110 
+factor(study_location)21 US cities                                    0.1403 
+factor(study_location)267 ZCAs in Los Angeles                         0.1315 
+factor(study_location)28 counties in New York                         0.1139 
+factor(study_location)29 districts within the Greater Taipei, Taiwan  0.1538 
+factor(study_location)3 metropolitant areas in California             0.1184 
+factor(study_location)3 prefectures in Japan                          0.1133 
+factor(study_location)34 US cities                                    0.1376 
+factor(study_location)4 cities in Northern China                      0.1039 
+factor(study_location)45 districts in China                           0.1001 
+factor(study_location)46 cities in the continental U.S. and Hawaii    0.2004 
+factor(study_location)58 MSAs                                         0.1104 
+factor(study_location)7 Southeastern states, USA                      0.1163 
+factor(study_location)8 Southeastern states                           0.1817 
+factor(study_location)9 public health center areas, Japan             0.0972 
+factor(study_location)California                                      0.1072 
+factor(study_location)California, USA                                 0.0974 
+factor(study_location)Canada                                          0.0964 
+factor(study_location)central U.S.                                    0.1355 
+factor(study_location)continental USA                                 0.0979 
+factor(study_location)eastern U.S.                                    0.1346 
+factor(study_location)England                                         0.3245 
+factor(study_location)England and Wales                               0.1074 
+factor(study_location)Europe                                          0.1001 
+factor(study_location)France                                          0.1145 
+factor(study_location)HongKong                                        0.1023 
+factor(study_location)Iowa and North Carolina, USA                    0.1523 
+factor(study_location)Israel                                          0.2628 
+factor(study_location)London                                          0.1039 
+factor(study_location)Los Angeles, USA                                0.1212 
+factor(study_location)New England, USA                                0.1193 
+factor(study_location)North Rhine-Westphalia, Germany                 0.1168 
+factor(study_location)Ohio, USA                                       0.1427 
+factor(study_location)Ontario, Canada                                 0.1335 
+factor(study_location)Rome, Italy                                     0.0993 
+factor(study_location)Seoul, Korea                                    0.1320 
+factor(study_location)Shenyang, China                                 0.1121 
+factor(study_location)six cities in U.S.                              0.1070 
+factor(study_location)six US states and Atlanta and Detroit           0.1108 
+factor(study_location)South Korea                                     0.1124 
+factor(study_location)Stockholm, Sweden                               0.1409 
+factor(study_location)Swizerland                                      0.1081 
+factor(study_location)the Netherlands                                 0.0999 
+factor(study_location)U.S.                                            0.0973 
+factor(study_location)U.S. 50 counties                                0.1354 
+factor(study_location)U.S. 50 MSAs                                    0.1187 
+factor(study_location)U.S. 85 counties                                0.1349 
+factor(study_location)U.S. 86 metropolitan areas                      0.1047 
+factor(study_location)US                                              0.1030 
+factor(study_location)USA, esp. Ioawa and North Carolina              0.1015 
+factor(study_location)Vancouver, Canada                               0.1184 
+                                                                         zval 
+intrcpt                                                                7.5261 
+factor(`Details on Exposure`)pm10                                     -1.3953 
+factor(`Details on Exposure`)PM10                                     -0.1501 
+factor(`Details on Exposure`)PM2.5                                     0.5262 
+factor(`Details on Exposure`)PM7                                      -0.1890 
+factor(study_location)11 counties in California                        0.1837 
+factor(study_location)110 counties  in USA                             0.7429 
+factor(study_location)116 MSAs                                         1.3845 
+factor(study_location)21 US cities                                     1.2609 
+factor(study_location)267 ZCAs in Los Angeles                          1.7110 
+factor(study_location)28 counties in New York                          0.1999 
+factor(study_location)29 districts within the Greater Taipei, Taiwan  -0.7183 
+factor(study_location)3 metropolitant areas in California              0.6064 
+factor(study_location)3 prefectures in Japan                           1.2536 
+factor(study_location)34 US cities                                     1.2856 
+factor(study_location)4 cities in Northern China                       2.8293 
+factor(study_location)45 districts in China                            1.0426 
+factor(study_location)46 cities in the continental U.S. and Hawaii     1.2692 
+factor(study_location)58 MSAs                                          1.0499 
+factor(study_location)7 Southeastern states, USA                       0.3266 
+factor(study_location)8 Southeastern states                            0.7761 
+factor(study_location)9 public health center areas, Japan             -0.7023 
+factor(study_location)California                                       1.3302 
+factor(study_location)California, USA                                  1.0095 
+factor(study_location)Canada                                           1.4569 
+factor(study_location)central U.S.                                     1.0551 
+factor(study_location)continental USA                                  2.1055 
+factor(study_location)eastern U.S.                                     0.5871 
+factor(study_location)England                                          0.7235 
+factor(study_location)England and Wales                                2.4480 
+factor(study_location)Europe                                           0.4691 
+factor(study_location)France                                           1.0708 
+factor(study_location)HongKong                                         0.4374 
+factor(study_location)Iowa and North Carolina, USA                     0.0172 
+factor(study_location)Israel                                           1.4761 
+factor(study_location)London                                           0.7830 
+factor(study_location)Los Angeles, USA                                 1.1432 
+factor(study_location)New England, USA                                 0.7918 
+factor(study_location)North Rhine-Westphalia, Germany                  2.3014 
+factor(study_location)Ohio, USA                                        0.5676 
+factor(study_location)Ontario, Canada                                  2.5795 
+factor(study_location)Rome, Italy                                      0.8312 
+factor(study_location)Seoul, Korea                                     2.5960 
+factor(study_location)Shenyang, China                                  5.2659 
+factor(study_location)six cities in U.S.                               2.0362 
+factor(study_location)six US states and Atlanta and Detroit            0.6381 
+factor(study_location)South Korea                                      1.0266 
+factor(study_location)Stockholm, Sweden                                1.6096 
+factor(study_location)Swizerland                                       0.6645 
+factor(study_location)the Netherlands                                  0.8498 
+factor(study_location)U.S.                                             0.8209 
+factor(study_location)U.S. 50 counties                                 0.2658 
+factor(study_location)U.S. 50 MSAs                                     1.7182 
+factor(study_location)U.S. 85 counties                                 0.2521 
+factor(study_location)U.S. 86 metropolitan areas                       1.2001 
+factor(study_location)US                                               0.9793 
+factor(study_location)USA, esp. Ioawa and North Carolina               1.4106 
+factor(study_location)Vancouver, Canada                                0.2168 
+                                                                        pval 
+intrcpt                                                               &lt;.0001 
+factor(`Details on Exposure`)pm10                                     0.1629 
+factor(`Details on Exposure`)PM10                                     0.8807 
+factor(`Details on Exposure`)PM2.5                                    0.5987 
+factor(`Details on Exposure`)PM7                                      0.8501 
+factor(study_location)11 counties in California                       0.8542 
+factor(study_location)110 counties  in USA                            0.4575 
+factor(study_location)116 MSAs                                        0.1662 
+factor(study_location)21 US cities                                    0.2074 
+factor(study_location)267 ZCAs in Los Angeles                         0.0871 
+factor(study_location)28 counties in New York                         0.8416 
+factor(study_location)29 districts within the Greater Taipei, Taiwan  0.4726 
+factor(study_location)3 metropolitant areas in California             0.5442 
+factor(study_location)3 prefectures in Japan                          0.2100 
+factor(study_location)34 US cities                                    0.1986 
+factor(study_location)4 cities in Northern China                      0.0047 
+factor(study_location)45 districts in China                           0.2971 
+factor(study_location)46 cities in the continental U.S. and Hawaii    0.2044 
+factor(study_location)58 MSAs                                         0.2937 
+factor(study_location)7 Southeastern states, USA                      0.7439 
+factor(study_location)8 Southeastern states                           0.4377 
+factor(study_location)9 public health center areas, Japan             0.4825 
+factor(study_location)California                                      0.1834 
+factor(study_location)California, USA                                 0.3127 
+factor(study_location)Canada                                          0.1451 
+factor(study_location)central U.S.                                    0.2914 
+factor(study_location)continental USA                                 0.0352 
+factor(study_location)eastern U.S.                                    0.5571 
+factor(study_location)England                                         0.4694 
+factor(study_location)England and Wales                               0.0144 
+factor(study_location)Europe                                          0.6390 
+factor(study_location)France                                          0.2842 
+factor(study_location)HongKong                                        0.6618 
+factor(study_location)Iowa and North Carolina, USA                    0.9862 
+factor(study_location)Israel                                          0.1399 
+factor(study_location)London                                          0.4336 
+factor(study_location)Los Angeles, USA                                0.2529 
+factor(study_location)New England, USA                                0.4285 
+factor(study_location)North Rhine-Westphalia, Germany                 0.0214 
+factor(study_location)Ohio, USA                                       0.5703 
+factor(study_location)Ontario, Canada                                 0.0099 
+factor(study_location)Rome, Italy                                     0.4058 
+factor(study_location)Seoul, Korea                                    0.0094 
+factor(study_location)Shenyang, China                                 &lt;.0001 
+factor(study_location)six cities in U.S.                              0.0417 
+factor(study_location)six US states and Atlanta and Detroit           0.5234 
+factor(study_location)South Korea                                     0.3046 
+factor(study_location)Stockholm, Sweden                               0.1075 
+factor(study_location)Swizerland                                      0.5064 
+factor(study_location)the Netherlands                                 0.3954 
+factor(study_location)U.S.                                            0.4117 
+factor(study_location)U.S. 50 counties                                0.7904 
+factor(study_location)U.S. 50 MSAs                                    0.0858 
+factor(study_location)U.S. 85 counties                                0.8010 
+factor(study_location)U.S. 86 metropolitan areas                      0.2301 
+factor(study_location)US                                              0.3274 
+factor(study_location)USA, esp. Ioawa and North Carolina              0.1584 
+factor(study_location)Vancouver, Canada                               0.8283 
+                                                                        ci.lb 
+intrcpt                                                                0.6995 
+factor(`Details on Exposure`)pm10                                     -0.4780 
+factor(`Details on Exposure`)PM10                                     -0.1782 
+factor(`Details on Exposure`)PM2.5                                    -0.1177 
+factor(`Details on Exposure`)PM7                                      -0.2965 
+factor(study_location)11 counties in California                       -0.1852 
+factor(study_location)110 counties  in USA                            -0.1638 
+factor(study_location)116 MSAs                                        -0.0639 
+factor(study_location)21 US cities                                    -0.0981 
+factor(study_location)267 ZCAs in Los Angeles                         -0.0327 
+factor(study_location)28 counties in New York                         -0.2005 
+factor(study_location)29 districts within the Greater Taipei, Taiwan  -0.4119 
+factor(study_location)3 metropolitant areas in California             -0.1603 
+factor(study_location)3 prefectures in Japan                          -0.0800 
+factor(study_location)34 US cities                                    -0.0928 
+factor(study_location)4 cities in Northern China                       0.0903 
+factor(study_location)45 districts in China                           -0.0918 
+factor(study_location)46 cities in the continental U.S. and Hawaii    -0.1384 
+factor(study_location)58 MSAs                                         -0.1005 
+factor(study_location)7 Southeastern states, USA                      -0.1900 
+factor(study_location)8 Southeastern states                           -0.2151 
+factor(study_location)9 public health center areas, Japan             -0.2588 
+factor(study_location)California                                      -0.0675 
+factor(study_location)California, USA                                 -0.0926 
+factor(study_location)Canada                                          -0.0485 
+factor(study_location)central U.S.                                    -0.1226 
+factor(study_location)continental USA                                  0.0143 
+factor(study_location)eastern U.S.                                    -0.1847 
+factor(study_location)England                                         -0.4012 
+factor(study_location)England and Wales                                0.0524 
+factor(study_location)Europe                                          -0.1493 
+factor(study_location)France                                          -0.1018 
+factor(study_location)HongKong                                        -0.1557 
+factor(study_location)Iowa and North Carolina, USA                    -0.2958 
+factor(study_location)Israel                                          -0.1271 
+factor(study_location)London                                          -0.1223 
+factor(study_location)Los Angeles, USA                                -0.0990 
+factor(study_location)New England, USA                                -0.1394 
+factor(study_location)North Rhine-Westphalia, Germany                  0.0399 
+factor(study_location)Ohio, USA                                       -0.1987 
+factor(study_location)Ontario, Canada                                  0.0827 
+factor(study_location)Rome, Italy                                     -0.1120 
+factor(study_location)Seoul, Korea                                     0.0840 
+factor(study_location)Shenyang, China                                  0.3705 
+factor(study_location)six cities in U.S.                               0.0082 
+factor(study_location)six US states and Atlanta and Detroit           -0.1465 
+factor(study_location)South Korea                                     -0.1049 
+factor(study_location)Stockholm, Sweden                               -0.0494 
+factor(study_location)Swizerland                                      -0.1401 
+factor(study_location)the Netherlands                                 -0.1109 
+factor(study_location)U.S.                                            -0.1109 
+factor(study_location)U.S. 50 counties                                -0.2294 
+factor(study_location)U.S. 50 MSAs                                    -0.0287 
+factor(study_location)U.S. 85 counties                                -0.2303 
+factor(study_location)U.S. 86 metropolitan areas                      -0.0795 
+factor(study_location)US                                              -0.1010 
+factor(study_location)USA, esp. Ioawa and North Carolina              -0.0558 
+factor(study_location)Vancouver, Canada                               -0.2063 
+                                                                       ci.ub 
+intrcpt                                                               1.1921 
+factor(`Details on Exposure`)pm10                                     0.0804 
+factor(`Details on Exposure`)PM10                                     0.1528 
+factor(`Details on Exposure`)PM2.5                                    0.2041 
+factor(`Details on Exposure`)PM7                                      0.2443 
+factor(study_location)11 counties in California                       0.2236 
+factor(study_location)110 counties  in USA                            0.3638 
+factor(study_location)116 MSAs                                        0.3712 
+factor(study_location)21 US cities                                    0.4518 
+factor(study_location)267 ZCAs in Los Angeles                         0.4828 
+factor(study_location)28 counties in New York                         0.2461 
+factor(study_location)29 districts within the Greater Taipei, Taiwan  0.1910 
+factor(study_location)3 metropolitant areas in California             0.3040 
+factor(study_location)3 prefectures in Japan                          0.3641 
+factor(study_location)34 US cities                                    0.4465 
+factor(study_location)4 cities in Northern China                      0.4976 
+factor(study_location)45 districts in China                           0.3006 
+factor(study_location)46 cities in the continental U.S. and Hawaii    0.6471 
+factor(study_location)58 MSAs                                         0.3324 
+factor(study_location)7 Southeastern states, USA                      0.2660 
+factor(study_location)8 Southeastern states                           0.4971 
+factor(study_location)9 public health center areas, Japan             0.1223 
+factor(study_location)California                                      0.3527 
+factor(study_location)California, USA                                 0.2893 
+factor(study_location)Canada                                          0.3294 
+factor(study_location)central U.S.                                    0.4086 
+factor(study_location)continental USA                                 0.3981 
+factor(study_location)eastern U.S.                                    0.3427 
+factor(study_location)England                                         0.8707 
+factor(study_location)England and Wales                               0.4735 
+factor(study_location)Europe                                          0.2433 
+factor(study_location)France                                          0.3469 
+factor(study_location)HongKong                                        0.2452 
+factor(study_location)Iowa and North Carolina, USA                    0.3011 
+factor(study_location)Israel                                          0.9028 
+factor(study_location)London                                          0.2850 
+factor(study_location)Los Angeles, USA                                0.3760 
+factor(study_location)New England, USA                                0.3284 
+factor(study_location)North Rhine-Westphalia, Germany                 0.4977 
+factor(study_location)Ohio, USA                                       0.3607 
+factor(study_location)Ontario, Canada                                 0.6060 
+factor(study_location)Rome, Italy                                     0.2771 
+factor(study_location)Seoul, Korea                                    0.6014 
+factor(study_location)Shenyang, China                                 0.8098 
+factor(study_location)six cities in U.S.                              0.4274 
+factor(study_location)six US states and Atlanta and Detroit           0.2879 
+factor(study_location)South Korea                                     0.3358 
+factor(study_location)Stockholm, Sweden                               0.5031 
+factor(study_location)Swizerland                                      0.2838 
+factor(study_location)the Netherlands                                 0.2806 
+factor(study_location)U.S.                                            0.2707 
+factor(study_location)U.S. 50 counties                                0.3014 
+factor(study_location)U.S. 50 MSAs                                    0.4367 
+factor(study_location)U.S. 85 counties                                0.2983 
+factor(study_location)U.S. 86 metropolitan areas                      0.3308 
+factor(study_location)US                                              0.3026 
+factor(study_location)USA, esp. Ioawa and North Carolina              0.3422 
+factor(study_location)Vancouver, Canada                               0.2576 
+                                                                          
+intrcpt                                                               *** 
+factor(`Details on Exposure`)pm10                                         
+factor(`Details on Exposure`)PM10                                         
+factor(`Details on Exposure`)PM2.5                                        
+factor(`Details on Exposure`)PM7                                          
+factor(study_location)11 counties in California                           
+factor(study_location)110 counties  in USA                                
+factor(study_location)116 MSAs                                            
+factor(study_location)21 US cities                                        
+factor(study_location)267 ZCAs in Los Angeles                           . 
+factor(study_location)28 counties in New York                             
+factor(study_location)29 districts within the Greater Taipei, Taiwan      
+factor(study_location)3 metropolitant areas in California                 
+factor(study_location)3 prefectures in Japan                              
+factor(study_location)34 US cities                                        
+factor(study_location)4 cities in Northern China                       ** 
+factor(study_location)45 districts in China                               
+factor(study_location)46 cities in the continental U.S. and Hawaii        
+factor(study_location)58 MSAs                                             
+factor(study_location)7 Southeastern states, USA                          
+factor(study_location)8 Southeastern states                               
+factor(study_location)9 public health center areas, Japan                 
+factor(study_location)California                                          
+factor(study_location)California, USA                                     
+factor(study_location)Canada                                              
+factor(study_location)central U.S.                                        
+factor(study_location)continental USA                                   * 
+factor(study_location)eastern U.S.                                        
+factor(study_location)England                                             
+factor(study_location)England and Wales                                 * 
+factor(study_location)Europe                                              
+factor(study_location)France                                              
+factor(study_location)HongKong                                            
+factor(study_location)Iowa and North Carolina, USA                        
+factor(study_location)Israel                                              
+factor(study_location)London                                              
+factor(study_location)Los Angeles, USA                                    
+factor(study_location)New England, USA                                    
+factor(study_location)North Rhine-Westphalia, Germany                   * 
+factor(study_location)Ohio, USA                                           
+factor(study_location)Ontario, Canada                                  ** 
+factor(study_location)Rome, Italy                                         
+factor(study_location)Seoul, Korea                                     ** 
+factor(study_location)Shenyang, China                                 *** 
+factor(study_location)six cities in U.S.                                * 
+factor(study_location)six US states and Atlanta and Detroit               
+factor(study_location)South Korea                                         
+factor(study_location)Stockholm, Sweden                                   
+factor(study_location)Swizerland                                          
+factor(study_location)the Netherlands                                     
+factor(study_location)U.S.                                                
+factor(study_location)U.S. 50 counties                                    
+factor(study_location)U.S. 50 MSAs                                      . 
+factor(study_location)U.S. 85 counties                                    
+factor(study_location)U.S. 86 metropolitan areas                          
+factor(study_location)US                                                  
+factor(study_location)USA, esp. Ioawa and North Carolina                  
+factor(study_location)Vancouver, Canada                                   
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>τ²</th>
+<th>I²</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>res_effect_est1</td>
+<td>0.0214</td>
+<td>99.4%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>PM10 only</td>
+<td>0.0325</td>
+<td>99.6%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>PM2.5 only</td>
+<td>0.0192</td>
+<td>99.3%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Exposure + country</td>
+<td>0.0089</td>
+<td>98.37%</td>
+<td>58.5%</td>
+</tr>
+<tr class="odd">
+<td>Outcome_mortality</td>
+<td>0.0138</td>
+<td>98.29%</td>
+<td>35.5%</td>
+</tr>
+<tr class="even">
+<td>Exposure + outcome + country</td>
+<td>0.0060</td>
+<td>95.15%</td>
+<td>71.84%</td>
+</tr>
+</tbody>
+</table>
+<p>Adding all three moderators clearly explains more heterogeneity than single moderators or partial combinations.</p>
+<p>Residual heterogeneity is smaller, but still present → meta-regression cannot explain everything.</p>
+<pre><code></code></pre>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 40%">
+<col style="width: 6%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effect Estimate</th>
+<th>Model</th>
+<th>k</th>
+<th>τ²</th>
+<th>I²</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>effect_est2</td>
+<td>Full dataset (most adjusted).</td>
+<td>369</td>
+<td>0.0135</td>
+<td>99.44%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>effect_est2</td>
+<td>PM10 only</td>
+<td>94</td>
+<td>0.0190</td>
+<td>99.59%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>effect_est2</td>
+<td>PM2.5 only</td>
+<td>263</td>
+<td>0.0115</td>
+<td>99.22%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>effect_est2</td>
+<td>Exposure + country</td>
+<td>369</td>
+<td>0.0090</td>
+<td>98.69%</td>
+<td>33.78%</td>
+</tr>
+<tr class="odd">
+<td>effect_est2</td>
+<td>Exposure + outcome_mortality</td>
+<td>369</td>
+<td>0.0095</td>
+<td>98.93%</td>
+<td>30.02%</td>
+</tr>
+<tr class="even">
+<td>effect_est2</td>
+<td>Exposure + outcome + country</td>
+<td>369</td>
+<td>0.0057</td>
+<td>97.81%</td>
+<td>57.87%</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 39%">
+<col style="width: 6%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effect Estimate</th>
+<th>Model</th>
+<th>k</th>
+<th>τ²</th>
+<th>I²</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>effect_est3.</td>
+<td>Full dataset (author fav)</td>
+<td>257</td>
+<td>0.0120</td>
+<td>99.44%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>effect_est3</td>
+<td>PM10 only</td>
+<td>72</td>
+<td>0.0192</td>
+<td>99.56%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>effect_est3</td>
+<td>PM2.5 only</td>
+<td>170</td>
+<td>0.0058</td>
+<td>98.90%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>effect_est3</td>
+<td>Exposure + country</td>
+<td>257</td>
+<td>0.0023</td>
+<td>95.97%</td>
+<td>80.50%</td>
+</tr>
+<tr class="odd">
+<td>effect_est3</td>
+<td>Exposure + outcome_mortality</td>
+<td>257</td>
+<td>0.0091</td>
+<td>99.07%</td>
+<td>24.43%</td>
+</tr>
+<tr class="even">
+<td>effect_est3</td>
+<td>Exposure + outcome + country</td>
+<td>257</td>
+<td>0.0019</td>
+<td>94.39%</td>
+<td>83.82%</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 40%">
+<col style="width: 6%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Effect Estimate</th>
+<th>Model</th>
+<th>k</th>
+<th>τ²</th>
+<th>I²</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>effect_est4.</td>
+<td>Two-pollutant subset</td>
+<td>.</td>
+<td>0.0119</td>
+<td>25.39%</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>effect_est4</td>
+<td>PM2.5 only</td>
+<td>6</td>
+<td>0.0119</td>
+<td>25.39%</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>effect_est4</td>
+<td>Exposure + country</td>
+<td>6</td>
+<td>0</td>
+<td>0.00%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>effect_est4</td>
+<td>Exposure + outcome_mortality</td>
+<td>6</td>
+<td>0</td>
+<td>0.00%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>These results are not directly comparable as the no of studies are reliably small</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>df_within <span class="ot">&lt;-</span> df2 <span class="sc">%&gt;%</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">yi =</span> <span class="fu">log</span>(effect_est1),</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sei =</span> (<span class="fu">log</span>(effect_est1_UP_CI) <span class="sc">-</span> <span class="fu">log</span>(effect_est1_LW_CI)) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fl">1.96</span>),</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">vi =</span> sei<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>mean_vi <span class="ot">&lt;-</span> <span class="fu">mean</span>(df_within<span class="sc">$</span>vi, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>tau2_between <span class="ot">&lt;-</span> res_age_sex<span class="sc">$</span>sigma2[<span class="dv">1</span>]</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>tau2_within <span class="ot">&lt;-</span> res_age_sex<span class="sc">$</span>sigma2[<span class="dv">2</span>]</span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>P_between <span class="ot">&lt;-</span> tau2_between <span class="sc">/</span> (tau2_between <span class="sc">+</span> tau2_within <span class="sc">+</span> mean_vi)</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a>P_within  <span class="ot">&lt;-</span> tau2_within  <span class="sc">/</span> (tau2_between <span class="sc">+</span> tau2_within <span class="sc">+</span> mean_vi)</span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>ICC_study <span class="ot">&lt;-</span> tau2_between <span class="sc">/</span> (tau2_between <span class="sc">+</span> tau2_within)</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Proportion between:"</span>, P_between, </span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="sc">\n</span><span class="st">Proportion within:"</span>, P_within, </span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="sc">\n</span><span class="st">ICC:"</span>, ICC_study)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Proportion between:  
+Proportion within:  
+ICC: </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>df_within <span class="sc">%&gt;%</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">as.factor</span>(ID), <span class="at">y =</span> sei<span class="sc">^</span><span class="dv">2</span>, <span class="at">fill =</span> outcome_mortality)) <span class="sc">+</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Within-study variation in effect estimates"</span>,</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Study ID"</span>,</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Effect estimate "</span>,</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Outcome"</span></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 109 rows containing non-finite outside the scale range
+(`stat_boxplot()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Paper1-_analysis_SRMA_files/figure-html/within%20study%20variations%20continue-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>41.2% of total variation in effect estimates is due to differences between studies.</p>
+<p>20.0% of total variation is due to differences between outcomes within the same study.</p>
+<p>67.3% of the heterogeneity (excluding sampling error) is due to between-study differences.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>df_within <span class="sc">%&gt;%</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID) <span class="sc">%&gt;%</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_outcomes =</span> <span class="fu">n</span>(),</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">var_within =</span> <span class="fu">var</span>(yi, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_effect =</span> <span class="fu">mean</span>(<span class="fu">exp</span>(yi))</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(var_within))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 110 × 4
+   ID    n_outcomes var_within mean_effect
+   &lt;chr&gt;      &lt;int&gt;      &lt;dbl&gt;       &lt;dbl&gt;
+ 1 96             5     0.259         1.46
+ 2 1             12     0.147         1.41
+ 3 72             2     0.111         1.64
+ 4 39             4     0.0774        1.34
+ 5 3              3     0.0730        1.23
+ 6 14             4     0.0470        1.12
+ 7 94             8     0.0321        1.16
+ 8 35             8     0.0300        1.22
+ 9 92             3     0.0265        1.28
+10 74             9     0.0249       NA   
+# ℹ 100 more rows</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>df_within <span class="sc">%&gt;%</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID) <span class="sc">%&gt;%</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_outcomes =</span> <span class="fu">n</span>(),</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">var_within =</span> <span class="fu">var</span>(yi, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_effect =</span> <span class="fu">mean</span>(<span class="fu">exp</span>(yi))</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>   <span class="fu">arrange</span>(var_within)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 110 × 4
+   ID    n_outcomes var_within mean_effect
+   &lt;chr&gt;      &lt;int&gt;      &lt;dbl&gt;       &lt;dbl&gt;
+ 1 28             2 0.00000191        1.02
+ 2 107            4 0.0000126         1.02
+ 3 37             2 0.0000395         1.12
+ 4 95             2 0.0000683         1.03
+ 5 81             2 0.000132          1.08
+ 6 2              6 0.000135          1.04
+ 7 87             6 0.000214          1.03
+ 8 98             3 0.000243          1.09
+ 9 27             5 0.000316          1.01
+10 5              6 0.000365          1.05
+# ℹ 100 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="do">## Here we see the outcome-exposure pair for each paper , which paper has the maximun no of exposure-outcome pairs.</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Count the number of exposure-outcome pairs per paper</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>paper_counts <span class="ot">&lt;-</span> df_within <span class="sc">%&gt;%</span></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID, journal_rank) <span class="sc">%&gt;%</span>  </span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">num_pairs =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) </span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the paper with the maximum number of pairs</span></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>top_paper <span class="ot">&lt;-</span> paper_counts <span class="sc">%&gt;%</span></span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(num_pairs)) </span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(top_paper)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  ID    journal_rank num_pairs
+  &lt;chr&gt; &lt;chr&gt;            &lt;int&gt;
+1 66    Neither             30
+2 12    Neither             16
+3 1     Neither             12
+4 36    Neither             12
+5 53    Neither             12
+6 74    Neither              9</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Aggregate by journal rank category</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>category_summary <span class="ot">&lt;-</span> top_paper <span class="sc">%&gt;%</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(journal_rank) <span class="sc">%&gt;%</span></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">num_papers =</span> <span class="fu">n</span>(),              </span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_pairs =</span> <span class="fu">sum</span>(num_pairs), </span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(category_summary)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  journal_rank              num_papers total_pairs
+  &lt;chr&gt;                          &lt;int&gt;       &lt;int&gt;
+1 Neither                           91         405
+2 Top 5                              4          14
+3 Top 50 ( if not in top 5)         15          59</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>category_counts <span class="ot">&lt;-</span> top_paper <span class="sc">%&gt;%</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(journal_rank) <span class="sc">%&gt;%</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(category_counts)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  journal_rank              count
+  &lt;chr&gt;                     &lt;int&gt;
+1 Neither                      91
+2 Top 5                         4
+3 Top 50 ( if not in top 5)    15</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bar plot</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(category_counts, <span class="fu">aes</span>(<span class="at">x =</span> journal_rank, <span class="at">y =</span> count, <span class="at">fill =</span> journal_rank)) <span class="sc">+</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Number of Papers by Journal Rank Category"</span>,</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Journal Rank Category"</span>,</span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of Papers"</span>) <span class="sc">+</span></span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Top5"</span> <span class="ot">=</span> <span class="st">"#1f77b4"</span>, <span class="st">"Top50"</span> <span class="ot">=</span> <span class="st">"#ff7f0e"</span>, <span class="st">"Neither"</span> <span class="ot">=</span> <span class="st">"#2ca02c"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Paper1-_analysis_SRMA_files/figure-html/no%20of%20paper%20and%20outcomes-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter for Top5 papers </span></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>top5_papers <span class="ot">&lt;-</span> top_paper <span class="sc">%&gt;%</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(journal_rank <span class="sc">==</span> <span class="st">"Top 5"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ID, journal_rank, num_pairs)</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>top5_papers</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  ID    journal_rank num_pairs
+  &lt;chr&gt; &lt;chr&gt;            &lt;int&gt;
+1 42    Top 5                5
+2 23    Top 5                4
+3 57    Top 5                3
+4 21    Top 5                2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter for Top5 papers and select relevant columns</span></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>top50_papers <span class="ot">&lt;-</span> top_paper <span class="sc">%&gt;%</span></span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(journal_rank <span class="sc">==</span> <span class="st">"Top 50 ( if not in top 5)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ID, journal_rank, num_pairs)</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>top50_papers</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 3
+   ID    journal_rank              num_pairs
+   &lt;chr&gt; &lt;chr&gt;                         &lt;int&gt;
+ 1 35    Top 50 ( if not in top 5)         8
+ 2 4     Top 50 ( if not in top 5)         8
+ 3 5     Top 50 ( if not in top 5)         6
+ 4 46    Top 50 ( if not in top 5)         5
+ 5 25    Top 50 ( if not in top 5)         4
+ 6 34    Top 50 ( if not in top 5)         4
+ 7 39    Top 50 ( if not in top 5)         4
+ 8 106   Top 50 ( if not in top 5)         3
+ 9 3     Top 50 ( if not in top 5)         3
+10 64    Top 50 ( if not in top 5)         3
+11 68    Top 50 ( if not in top 5)         3
+12 98    Top 50 ( if not in top 5)         3
+13 16    Top 50 ( if not in top 5)         2
+14 80    Top 50 ( if not in top 5)         2
+15 8     Top 50 ( if not in top 5)         1</code></pre>
+</div>
+</div>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
+<script>
+  window.backupDefine = window.define;
+  window.define = undefined;
+</script>
+<script type="text/javascript" src="quarto-preview.js"></script>
+<script>
+  window.define = window.backupDefine;
+  window.backupDefine = undefined;
+</script>
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    window.QuartoPreview.init({
+      origin: "",
+      search: "",
+      inputFile: "/Users/fintafrancis/Desktop/Paper1 _analysis_SRMA.qmd",
+      isPresentation: false
+    });
+  })
+</script>
